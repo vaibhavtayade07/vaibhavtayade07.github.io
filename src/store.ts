@@ -1,11 +1,12 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react'
-import { play, unlock } from './sound'
+import { hush, play, unlock } from './sound'
 
 type State = {
   active: number
   /** Last line each scene said, shown as a speech bubble. */
   said: Record<string, string>
   played: Record<string, true>
+  /** True only while the visitor can hear something. */
   sound: boolean
 }
 
@@ -22,10 +23,22 @@ export const useStory = <T,>(pick: (s: State) => T) =>
 export const setActive = (i: number) => i !== state.active && set({ active: i })
 export const say = (id: string, text: string) => set({ said: { ...state.said, [id]: text } })
 
+let muted = false
 export const toggleSound = () => {
+  muted = state.sound
+  set({ sound: !muted })
+  if (muted) return hush(true)
   unlock()
-  set({ sound: !state.sound })
+  play('sound/on')
 }
+// The first press anywhere starts the sound. Capture phase, so it is ready before the pressed button wants it.
+// The sound button is left out, or one press would switch it on and straight off again.
+for (const type of ['pointerup', 'click', 'keydown']) addEventListener(type, (e) => {
+  if (muted || (e.target as Element).closest?.('.top__sound')) return
+  unlock()
+  if (!state.sound) set({ sound: true })
+}, true)
+document.addEventListener('visibilitychange', () => hush(document.hidden || !state.sound))
 
 const actors: Record<string, (act: string) => void> = {}
 /** Called by the page buttons and by taps on the 3D objects. */

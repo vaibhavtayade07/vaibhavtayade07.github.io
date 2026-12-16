@@ -66,7 +66,7 @@ export default function App() {
       <header className="top">
         <a className="top__name" href="#start">Vaibhav Tayade</a>
         <nav aria-label="Main">
-          <button type="button" className="top__sound" aria-pressed={sound} onClick={toggleSound}>Sound {sound ? 'on' : 'off'}</button>
+          <button type="button" className="top__sound" onClick={toggleSound}>{sound ? 'Mute' : 'Play sound'}</button>
           <a href="#work">Projects</a>
           <a href="#about">About</a>
           <a className="btn btn--small" href={`mailto:${EMAIL}`}>Email me</a>
