@@ -6,13 +6,13 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node scripts/rules.test.mjs"
   },
   "dependencies": {
-    "@react-three/drei": "^9.114.0",
+    "@fontsource/baloo-2": "^5.3.1",
+    "@fontsource/mukta": "^5.3.1",
     "@react-three/fiber": "^8.17.10",
-    "@react-three/postprocessing": "^2.16.0",
-    "postprocessing": "^6.36.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "three": "^0.169.0"
